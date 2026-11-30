@@ -7,9 +7,14 @@
  * on this page at all, so the language switch has to be a real link between two
  * real URLs. That is also better for indexing than a client-side toggle.
  *
+ * The copy is written for a clinician first (2026-11-30): plain words from the
+ * work itself, verbs rather than nouns, one idea per sentence, polite "Вие" in
+ * Bulgarian. It replaced copy that spoke of infrastructure, cohorts and
+ * self-hosting. Before changing it, read it aloud: if a colleague would not say
+ * it that way, rewrite it.
+ *
  * The expansion "Large Open Source Perioperative Register" stays in English in
- * both locales: it is what the acronym LOSPOR stands for, and the clinical app
- * keeps it in English inside Bulgarian copy for the same reason.
+ * both locales: it is what the acronym LOSPOR stands for.
  */
 
 export const EXPANSION = "Large Open Source Perioperative Register";
@@ -24,107 +29,77 @@ export const CONTENT = {
   bg: {
     htmlLang: "bg",
     dir: "ltr",
-    title: `LOSPOR | ${EXPANSION}`,
+    title: "LOSPOR | Безплатна програма за анестезиологичния лист",
     description:
-      "LOSPOR е отворена периоперативна инфраструктура за клинична документация, локален одит, сравнителен анализ и научни изследвания.",
+      "LOSPOR е безплатна програма за анестезиологичния лист: от прегледа преди операцията до събуждането. Работи на телефон и на компютър, дори без интернет.",
     ogDescription:
-      "Отворена периоперативна инфраструктура за клинична работа, локален одит, сравнителен анализ и научни изследвания.",
+      "Безплатна програма за анестезиологичния лист. Работи на телефон и на компютър, дори без интернет.",
     skipToContent: "Към съдържанието",
     brandHome: "LOSPOR — начало",
     primaryNav: "Основна навигация",
     destinationsNav: "Връзки към LOSPOR",
     nav: {
-      products: "Продукти",
-      documentation: "Документация",
+      how: "Как работи",
+      hospitals: "За болници",
       source: "Изходен код",
-      openApp: "Отвори приложението",
+      signIn: "Вход",
     },
     languageSwitch: { label: "Език", to: "English", hint: "Switch to English" },
     hero: {
-      eyebrow: EXPANSION,
+      eyebrow: "Анестезиология и интензивно лечение",
+      title: "По-малко писане. Повече време за пациента.",
       summary:
-        "Една отворена платформа за периоперативна документация, локално подобряване на качеството, сравнителен анализ и научни изследвания.",
-      openApp: "Отвори клиничното приложение",
-      exploreDatabase: "Разгледай базата данни",
-      pointsLabel: "Характеристики на платформата",
-      points: ["Отворен код", "Работи офлайн", "Съвместимост с OMOP"],
+        "LOSPOR е безплатна програма за анестезиологичния лист. Отбелязвате лекарства, течности и показатели с едно докосване, от прегледа преди операцията до събуждането.",
+      where: "Работи на телефон и на компютър, дори без интернет.",
+      openApp: "Отворете приложението",
+      install: "Инсталирайте в болницата",
     },
-    products: {
-      kicker: "Екосистемата",
-      title: "Клиничната работа и научните изследвания, свързани",
-      intro:
-        "LOSPOR държи документацията до леглото на пациента и достъпа за научни цели разделени, като и двете използват едни и същи управлявани клинични дефиниции.",
-      clinical: {
-        label: "За клинични екипи",
-        title: "Протоколно приложение",
-        body:
-          "Записвайте предоперативна оценка, интраоперативни събития, жизнени показатели, медикаменти, течности и следоперативно възстановяване.",
-        links: [
-          { href: "https://app.lospor.org", text: "Отвори уеб приложението" },
-          { href: "https://pwa.lospor.org", text: "Отвори мобилното PWA" },
-        ],
+    chart: {
+      label:
+        "Пример за анестезиологичен лист по време на операция: пулс, лекарства, течности и събития през пет минути и отметка за настоящия момент",
+      lanes: ["Пулс", "Лекарства", "Течности", "Събития"],
+      drug: "Пропофол",
+      fluid: "Рингер 500 ml",
+      events: ["Индукция", "Разрез"],
+      now: "сега",
+      caption: "Пример с измислени данни.",
+    },
+    factsLabel: "Накратко",
+    facts: [
+      { title: "Безплатно, с отворен код", body: "Без такси за лиценз. Кодът е публичен и всеки може да го провери." },
+      { title: "Работи и без интернет", body: "Записвате и без връзка. Приложението изпраща всичко, щом връзката се върне." },
+      { title: "Данните остават в болницата", body: "Програмата работи на сървър в самата болница, а не при външна фирма." },
+      { title: "На български", body: "Цялото приложение е на български, а при нужда и на английски." },
+    ],
+    moments: {
+      title: "От прегледа до събуждането",
+      steps: [
+        { when: "Преди", title: "Преглед преди операцията", body: "Възраст, тегло, алергии, дихателен път, ASA. Може да го попълвате на части, нищо не се губи." },
+        { when: "По време", title: "Анестезиологичният лист", body: "Лекарства, течности, показатели и събития, подредени през пет минути. Едно докосване и записът е готов. Всичко за случая е на едно място." },
+        { when: "След", title: "Събуждане и предаване", body: "Оценявате болката и състоянието и отбелязвате къде отива пациентът." },
+      ],
+    },
+    forHospitals: {
+      title: "За болници и изследователи",
+      hospital: {
+        title: "Искате LOSPOR във Вашата болница?",
+        body: "Инсталира се на един сървър в самата болница. Вие решавате кой какво вижда и кой какво може да променя, а всяка промяна остава в историята на случая.",
+        link: "Как се инсталира",
       },
       research: {
-        label: "За одит и научни изследвания",
-        title: "Браузър на базата данни",
-        body:
-          "Изграждайте управлявани кохорти, проверявайте качеството на данните, сравнявайте групи, съпоставяйте практиката и подготвяйте възпроизводими експорти.",
-        links: [
-          { href: "https://database.lospor.org", text: "Отвори базата данни" },
-          { href: "https://docs.lospor.org/research-browser", text: "Ръководство за изследователи" },
-        ],
+        title: "Одит и научни изследвания",
+        body: "Ако болницата разреши, можете да използвате данните за одит и за научна работа.",
+        link: "Данни за изследователи",
       },
-      supportLabel: "Допълнителни ресурси",
-      support: [
-        {
-          href: "https://docs.lospor.org",
-          title: "Документация",
-          body: "Клинични ръководства, архитектура, управление и самостоятелно хостване.",
-        },
-        {
-          href: "https://api.lospor.org/openapi.json",
-          title: "OpenAPI договор",
-          body: "Машинно четимият публичен API договор.",
-        },
-        {
-          href: "https://github.com/kaloyandjunow-prog",
-          title: "Изходен код",
-          body: "Прегледайте, хоствайте сами, допринесете или надградете върху LOSPOR.",
-        },
-      ],
-    },
-    workflow: {
-      kicker: "Практичен път на данните",
-      title: "Полезно до леглото на пациента. Използваемо и след случая.",
-      steps: [
-        {
-          title: "Записване",
-          body: "Клиницистите документират периоперативния запис в един структуриран работен процес.",
-        },
-        {
-          title: "Управление",
-          body: "Институциите запазват локален контрол, права на достъп, одитна история и политика за експорт.",
-        },
-        {
-          title: "Учене",
-          body: "Одобрени екипи могат да одитират грижата, да съпоставят практиката и да подготвят изследователски набори от данни.",
-        },
-      ],
-    },
-    openSource: {
-      kicker: "Отворен по замисъл",
-      title: "Създаден, за да бъде проверяван и хостван самостоятелно",
-      body:
-        "LOSPOR е лицензиран под AGPL-3.0. Институциите могат да прегледат кода, да пуснат собствена инсталация и да запазят оперативните данни под локален контрол.",
-      viewSource: "Виж изходния код",
-      selfHosting: "Прочети ръководството за самостоятелно хостване",
     },
     footer: {
       tagline: EXPANSION,
       links: [
-        { href: "https://app.lospor.org", text: "Клинично приложение" },
+        { href: "https://app.lospor.org", text: "Уеб приложение" },
+        { href: "https://pwa.lospor.org", text: "Приложение за телефон" },
         { href: "https://database.lospor.org", text: "База данни" },
         { href: "https://docs.lospor.org", text: "Документация" },
+        { href: "https://api.lospor.org/openapi.json", text: "API (OpenAPI)" },
         { href: "https://github.com/kaloyandjunow-prog", text: "GitHub" },
       ],
       copyright: "&copy; 2026 LOSPOR &middot; Продукт на PeriOp Laboratories &middot; AGPL-3.0",
@@ -134,107 +109,77 @@ export const CONTENT = {
   en: {
     htmlLang: "en",
     dir: "ltr",
-    title: `LOSPOR | ${EXPANSION}`,
+    title: "LOSPOR | Free software for the anaesthetic record",
     description:
-      "LOSPOR is open-source perioperative infrastructure for clinical documentation, local audit, benchmarking, and research.",
+      "LOSPOR is free software for the anaesthetic record, from the preoperative assessment to recovery. It works on a phone or a computer, even without internet.",
     ogDescription:
-      "Open-source perioperative infrastructure for clinical care, local audit, benchmarking, and research.",
+      "Free software for the anaesthetic record. It works on a phone or a computer, even without internet.",
     skipToContent: "Skip to content",
     brandHome: "LOSPOR home",
     primaryNav: "Primary navigation",
     destinationsNav: "LOSPOR destinations",
     nav: {
-      products: "Products",
-      documentation: "Documentation",
-      source: "Source",
-      openApp: "Open app",
+      how: "How it works",
+      hospitals: "For hospitals",
+      source: "Source code",
+      signIn: "Sign in",
     },
     languageSwitch: { label: "Language", to: "Български", hint: "Превключи на български" },
     hero: {
-      eyebrow: EXPANSION,
+      eyebrow: "Anaesthesiology and intensive care",
+      title: "Less writing. More time for the patient.",
       summary:
-        "One open platform for perioperative documentation, local quality improvement, benchmarking, and research.",
-      openApp: "Open clinical app",
-      exploreDatabase: "Explore database",
-      pointsLabel: "Platform characteristics",
-      points: ["Open source", "Offline-capable", "OMOP-ready"],
+        "LOSPOR is free software for the anaesthetic record. Chart drugs, fluids and vital signs with a single tap, from the preoperative assessment to recovery.",
+      where: "It works on a phone or a computer, even without internet.",
+      openApp: "Open the app",
+      install: "Install it in your hospital",
     },
-    products: {
-      kicker: "The ecosystem",
-      title: "Clinical work and research, connected",
-      intro:
-        "LOSPOR keeps bedside documentation and research access separate, while both use the same governed clinical definitions.",
-      clinical: {
-        label: "For clinical teams",
-        title: "Protocol App",
-        body:
-          "Record preoperative assessment, intraoperative events, vital signs, medications, fluids, and postoperative recovery.",
-        links: [
-          { href: "https://app.lospor.org", text: "Open web app" },
-          { href: "https://pwa.lospor.org", text: "Open mobile PWA" },
-        ],
+    chart: {
+      label:
+        "Example of an anaesthetic record during surgery: pulse, drugs, fluids and events in five-minute steps, with a marker for now",
+      lanes: ["Pulse", "Drugs", "Fluids", "Events"],
+      drug: "Propofol",
+      fluid: "Ringer's 500 ml",
+      events: ["Induction", "Incision"],
+      now: "now",
+      caption: "Example with made-up data.",
+    },
+    factsLabel: "In short",
+    facts: [
+      { title: "Free and open source", body: "No licence fees. The code is public, so anyone can check it." },
+      { title: "Works without internet", body: "Keep charting when the connection drops. The app sends everything once it is back." },
+      { title: "Your data stays in the hospital", body: "LOSPOR runs on a server inside the hospital, not with an outside company." },
+      { title: "In Bulgarian and English", body: "The whole app is in Bulgarian, and in English when you need it." },
+    ],
+    moments: {
+      title: "From assessment to recovery",
+      steps: [
+        { when: "Before", title: "Preoperative assessment", body: "Age, weight, allergies, airway, ASA. Fill it in bit by bit; nothing gets lost." },
+        { when: "During", title: "The anaesthetic record", body: "Drugs, fluids, vital signs and events, laid out in five-minute steps. One tap and it is charted. Everything about the case in one place." },
+        { when: "After", title: "Recovery and handover", body: "Score pain and condition, and note where the patient goes next." },
+      ],
+    },
+    forHospitals: {
+      title: "For hospitals and researchers",
+      hospital: {
+        title: "Want LOSPOR in your hospital?",
+        body: "It installs on a single server inside the hospital. You decide who sees what and who can change what, and every change stays in the case history.",
+        link: "How to install",
       },
       research: {
-        label: "For audit and research",
-        title: "Database Browser",
-        body:
-          "Build governed cohorts, inspect data quality, compare groups, benchmark practice, and prepare reproducible exports.",
-        links: [
-          { href: "https://database.lospor.org", text: "Open database" },
-          { href: "https://docs.lospor.org/research-browser", text: "Research guide" },
-        ],
+        title: "Audit and research",
+        body: "With the hospital's permission, you can use the data for audit and research.",
+        link: "Data for researchers",
       },
-      supportLabel: "Supporting resources",
-      support: [
-        {
-          href: "https://docs.lospor.org",
-          title: "Documentation",
-          body: "Clinical guides, architecture, governance, and self-hosting.",
-        },
-        {
-          href: "https://api.lospor.org/openapi.json",
-          title: "OpenAPI contract",
-          body: "The machine-readable public API contract.",
-        },
-        {
-          href: "https://github.com/kaloyandjunow-prog",
-          title: "Source code",
-          body: "Review, self-host, contribute, or build on LOSPOR.",
-        },
-      ],
-    },
-    workflow: {
-      kicker: "A practical data path",
-      title: "Useful at the bedside. Reusable after the case.",
-      steps: [
-        {
-          title: "Capture",
-          body: "Clinicians document the perioperative record in one structured workflow.",
-        },
-        {
-          title: "Govern",
-          body: "Institutions retain local control, permissions, audit history, and export policy.",
-        },
-        {
-          title: "Learn",
-          body: "Approved teams can audit care, benchmark practice, and prepare research datasets.",
-        },
-      ],
-    },
-    openSource: {
-      kicker: "Open by design",
-      title: "Built to be inspected and self-hosted",
-      body:
-        "LOSPOR is licensed under AGPL-3.0. Institutions can review the code, run their own deployment, and keep operational data under local control.",
-      viewSource: "View source",
-      selfHosting: "Read the self-hosting guide",
     },
     footer: {
       tagline: EXPANSION,
       links: [
-        { href: "https://app.lospor.org", text: "Clinical app" },
+        { href: "https://app.lospor.org", text: "Web app" },
+        { href: "https://pwa.lospor.org", text: "Phone app" },
         { href: "https://database.lospor.org", text: "Database" },
         { href: "https://docs.lospor.org", text: "Documentation" },
+        { href: "https://api.lospor.org/openapi.json", text: "API (OpenAPI)" },
         { href: "https://github.com/kaloyandjunow-prog", text: "GitHub" },
       ],
       copyright: "&copy; 2026 LOSPOR &middot; A PeriOp Laboratories product &middot; AGPL-3.0",

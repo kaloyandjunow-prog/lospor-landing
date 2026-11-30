@@ -7,9 +7,6 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
 
-/hero-operating-room.jpg
-  Cache-Control: public, max-age=604800
-
 /logo.png
   Cache-Control: public, max-age=604800
 
