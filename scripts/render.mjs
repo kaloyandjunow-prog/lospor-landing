@@ -7,6 +7,9 @@ import { CONTENT, DEFAULT_LOCALE, LOCALE_PATH, LOCALES } from "../content.mjs";
  * There is no client-side templating and no runtime language switch, because
  * `_headers` sets `script-src 'none'`. Each locale is a real URL with its own
  * `lang`, canonical and alternates, which is what search engines want anyway.
+ *
+ * `style-src 'self'` also rules out inline style attributes, so every colour
+ * and size, including the example chart's, lives in styles.css as a class.
  */
 
 const SITE = "https://lospor.org";
@@ -14,11 +17,6 @@ const SITE = "https://lospor.org";
 /** Absolute URL for a locale, with the default locale living at the root. */
 export function localeUrl(locale) {
   return SITE + LOCALE_PATH[locale];
-}
-
-/** Paths are relative to the document, so `/en/` can find the shared assets. */
-function asset(path) {
-  return path;
 }
 
 function escape(value) {
@@ -42,31 +40,40 @@ function alternates(locale) {
   return links.join("\n") + `\n  <link rel="canonical" href="${localeUrl(locale)}">`;
 }
 
-function supportLink(item, index) {
-  return `          <a class="support-link" href="${item.href}">
-            <span class="support-index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-            <span>
-              <strong>${escape(item.title)}</strong>
-              <small>${escape(item.body)}</small>
-            </span>
-            <span class="support-arrow" aria-hidden="true">&rarr;</span>
-          </a>`;
-}
-
-function productLinks(links) {
-  return links
-    .map(link => `              <a href="${link.href}">${escape(link.text)} <span aria-hidden="true">&rarr;</span></a>`)
-    .join("\n");
-}
-
-function workflowStep(step, index) {
-  return `          <li>
-            <span class="step-number">${index + 1}</span>
-            <div>
-              <h3>${escape(step.title)}</h3>
-              <p>${escape(step.body)}</p>
-            </div>
-          </li>`;
+/**
+ * The page's one picture: an anaesthetic record as the app draws it, with
+ * made-up values. Five-minute columns from 22:00, four lanes, and the amber
+ * "now" marker. Drawn in SVG so it scales, inherits the theme and costs no
+ * request; labels come from the locale.
+ */
+function chart(c) {
+  const times = ["22:00", "22:05", "22:10", "22:15", "22:20", "22:25", "22:30", "22:35"];
+  const x = index => 140 + index * 70;
+  const pulse = [[154, 60], [224, 54], [294, 58], [364, 50], [434, 56]];
+  return `<figure class="chart">
+          <svg viewBox="0 0 720 270" role="img" aria-label="${escape(c.label)}">
+            <g class="chart-time">${times.map((time, index) => `<text x="${x(index)}" y="16">${time}</text>`).join("")}</g>
+            <g class="chart-tick">${times.map((_, index) => `<line x1="${x(index)}" y1="24" x2="${x(index)}" y2="252"/>`).join("")}</g>
+            <g class="chart-lane">${[28, 84, 140, 196].map(y => `<rect x="0.5" y="${y}" width="719" height="52"/>`).join("")}</g>
+            <g class="chart-label">${c.lanes.map((lane, index) => `<text x="12" y="${58 + index * 56}">${escape(lane)}</text>`).join("")}</g>
+            <polyline class="chart-line" points="${pulse.map(point => point.join(",")).join(" ")}"/>
+            <g class="chart-dot">${pulse.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="3.5"/>`).join("")}</g>
+            <rect class="chart-drug" x="150" y="96" width="270" height="12" rx="3"/>
+            <text class="chart-label" x="154" y="126">${escape(c.drug)}</text>
+            <rect class="chart-bolus" x="228" y="112" width="8" height="12" rx="2"/>
+            <rect class="chart-bolus" x="358" y="112" width="8" height="12" rx="2"/>
+            <rect class="chart-fluid" x="150" y="152" width="300" height="12" rx="3"/>
+            <text class="chart-label" x="154" y="182">${escape(c.fluid)}</text>
+            <circle class="chart-event" cx="152" cy="216" r="5"/>
+            <text class="chart-label" x="162" y="220">${escape(c.events[0])}</text>
+            <circle class="chart-event" cx="292" cy="216" r="5"/>
+            <text class="chart-label" x="302" y="220">${escape(c.events[1])}</text>
+            <line class="chart-now" x1="455" y1="24" x2="455" y2="252"/>
+            <rect class="chart-now-tag" x="430" y="238" width="50" height="18" rx="4"/>
+            <text class="chart-now-text" x="455" y="251" text-anchor="middle">${escape(c.now)}</text>
+          </svg>
+          <figcaption>${escape(c.caption)}</figcaption>
+        </figure>`;
 }
 
 export function renderPage(locale) {
@@ -84,8 +91,8 @@ export function renderPage(locale) {
   <meta name="description" content="${escape(t.description)}">
   <meta name="robots" content="index, follow">
 ${alternates(locale)}
-  <link rel="icon" href="${asset("/logo.png")}" type="image/png">
-  <link rel="stylesheet" href="${asset("/styles.css")}">
+  <link rel="icon" href="/logo.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LOSPOR">
@@ -108,11 +115,11 @@ ${alternates(locale)}
       </a>
 
       <nav class="nav-links" aria-label="${escape(t.destinationsNav)}">
-        <a href="#products">${escape(t.nav.products)}</a>
-        <a href="https://docs.lospor.org">${escape(t.nav.documentation)}</a>
+        <a href="#how">${escape(t.nav.how)}</a>
+        <a href="#hospitals">${escape(t.nav.hospitals)}</a>
         <a href="https://github.com/kaloyandjunow-prog">${escape(t.nav.source)}</a>
         <a class="lang-switch" href="${otherPath}" lang="${other}" hreflang="${other}" title="${escape(t.languageSwitch.hint)}">${escape(t.languageSwitch.to)}</a>
-        <a class="nav-action" href="https://app.lospor.org">${escape(t.nav.openApp)}</a>
+        <a class="nav-action" href="https://app.lospor.org">${escape(t.nav.signIn)}</a>
       </nav>
     </div>
   </header>
@@ -120,101 +127,55 @@ ${alternates(locale)}
   <main id="main-content">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap">
-        ${SYMBOL_SVG}
         <p class="eyebrow">${escape(t.hero.eyebrow)}</p>
-        <h1 id="hero-title">LOSPOR</h1>
-        <p class="hero-summary">
-          ${escape(t.hero.summary)}
-        </p>
+        <h1 id="hero-title">${escape(t.hero.title)}</h1>
+        <p class="lead">${escape(t.hero.summary)}</p>
+        <p class="lead">${escape(t.hero.where)}</p>
 
         <div class="hero-actions">
-          <a class="button button-primary" href="https://app.lospor.org">
-            ${escape(t.hero.openApp)} <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="button button-secondary" href="https://database.lospor.org">
-            ${escape(t.hero.exploreDatabase)} <span aria-hidden="true">&rarr;</span>
-          </a>
+          <a class="button button-primary" href="https://app.lospor.org">${escape(t.hero.openApp)}</a>
+          <a class="button button-secondary" href="https://docs.lospor.org/self-hosting">${escape(t.hero.install)}</a>
         </div>
 
-        <ul class="hero-points" aria-label="${escape(t.hero.pointsLabel)}">
-${t.hero.points.map(point => `          <li>${escape(point)}</li>`).join("\n")}
-        </ul>
+        ${chart(t.chart)}
       </div>
     </section>
 
-    <section class="products section" id="products" aria-labelledby="products-title">
+    <section class="facts-band" aria-label="${escape(t.factsLabel)}">
+      <ul class="facts wrap">
+${t.facts.map(fact => `        <li><strong>${escape(fact.title)}</strong><span>${escape(fact.body)}</span></li>`).join("\n")}
+      </ul>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <div class="section-heading">
-          <p class="section-kicker">${escape(t.products.kicker)}</p>
-          <h2 id="products-title">${escape(t.products.title)}</h2>
-          <p>
-            ${escape(t.products.intro)}
-          </p>
-        </div>
-
-        <div class="primary-products">
-          <article class="product product-clinical">
+        <h2 id="how-title">${escape(t.moments.title)}</h2>
+        <ol class="moments">
+${t.moments.steps.map(step => `          <li>
+            <span class="moment-when">${escape(step.when)}</span>
             <div>
-              <p class="product-label">${escape(t.products.clinical.label)}</p>
-              <h3>${escape(t.products.clinical.title)}</h3>
-              <p>
-                ${escape(t.products.clinical.body)}
-              </p>
+              <h3>${escape(step.title)}</h3>
+              <p>${escape(step.body)}</p>
             </div>
-            <div class="product-links">
-${productLinks(t.products.clinical.links)}
-            </div>
-          </article>
-
-          <article class="product product-research">
-            <div>
-              <p class="product-label">${escape(t.products.research.label)}</p>
-              <h3>${escape(t.products.research.title)}</h3>
-              <p>
-                ${escape(t.products.research.body)}
-              </p>
-            </div>
-            <div class="product-links">
-${productLinks(t.products.research.links)}
-            </div>
-          </article>
-        </div>
-
-        <div class="support-grid" aria-label="${escape(t.products.supportLabel)}">
-${t.products.support.map(supportLink).join("\n\n")}
-        </div>
-      </div>
-    </section>
-
-    <section class="workflow section" aria-labelledby="workflow-title">
-      <div class="wrap workflow-layout">
-        <div class="workflow-heading">
-          <p class="section-kicker">${escape(t.workflow.kicker)}</p>
-          <h2 id="workflow-title">${escape(t.workflow.title)}</h2>
-        </div>
-
-        <ol class="workflow-steps">
-${t.workflow.steps.map(workflowStep).join("\n")}
+          </li>`).join("\n")}
         </ol>
       </div>
     </section>
 
-    <section class="open-source section" aria-labelledby="open-source-title">
-      <div class="wrap open-source-inner">
-        <div>
-          <p class="section-kicker">${escape(t.openSource.kicker)}</p>
-          <h2 id="open-source-title">${escape(t.openSource.title)}</h2>
-          <p>
-            ${escape(t.openSource.body)}
-          </p>
-        </div>
-        <div class="open-source-actions">
-          <a class="button button-secondary" href="https://github.com/kaloyandjunow-prog">
-            ${escape(t.openSource.viewSource)} <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a class="text-link" href="https://docs.lospor.org/self-hosting">
-            ${escape(t.openSource.selfHosting)} <span aria-hidden="true">&rarr;</span>
-          </a>
+    <section class="section" id="hospitals" aria-labelledby="hospitals-title">
+      <div class="wrap">
+        <h2 id="hospitals-title">${escape(t.forHospitals.title)}</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>${escape(t.forHospitals.hospital.title)}</h3>
+            <p>${escape(t.forHospitals.hospital.body)}</p>
+            <a class="text-link" href="https://docs.lospor.org/self-hosting">${escape(t.forHospitals.hospital.link)} <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="card">
+            <h3>${escape(t.forHospitals.research.title)}</h3>
+            <p>${escape(t.forHospitals.research.body)}</p>
+            <a class="text-link" href="https://database.lospor.org">${escape(t.forHospitals.research.link)} <span aria-hidden="true">&rarr;</span></a>
+          </article>
         </div>
       </div>
     </section>
