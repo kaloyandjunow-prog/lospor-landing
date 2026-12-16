@@ -1,8 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  // questionnaire.lospor.org. The domain is attached in the Cloudflare
-  // dashboard, as lospor.org is for the landing Worker.
+  // questionnaire.lospor.org, attached by the deploy itself (a Workers custom
+  // domain: Cloudflare makes the DNS record and the certificate).
   "name": "lospor-questionnaire",
+  "routes": [{ "pattern": "questionnaire.lospor.org", "custom_domain": true }],
   "compatibility_date": "2026-07-28",
   "assets": {
     "directory": "./dist-questionnaire"
