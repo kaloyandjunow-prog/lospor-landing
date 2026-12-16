@@ -13,6 +13,7 @@ export default [
   {
     ignores: [
       "dist/**",
+      "dist-questionnaire/**",
       "node_modules/**",
       ".wrangler/**",
     ],
@@ -32,6 +33,20 @@ export default [
         fetch: "readonly",
         Buffer: "readonly",
         __dirname: "readonly",
+      },
+    },
+  },
+  {
+    // The patient questionnaire (questionnaire.lospor.org) does run in the
+    // browser, from its own site with script-src 'self' and connect-src 'none'.
+    files: ["questionnaire/**/*.js"],
+    languageOptions: {
+      sourceType: "module",
+      globals: {
+        atob: "readonly", btoa: "readonly", Blob: "readonly", CompressionStream: "readonly", confirm: "readonly",
+        document: "readonly", File: "readonly", localStorage: "readonly", location: "readonly", navigator: "readonly",
+        requestAnimationFrame: "readonly", Response: "readonly", setTimeout: "readonly", clearTimeout: "readonly",
+        TextEncoder: "readonly", URL: "readonly", window: "readonly",
       },
     },
   },

@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // questionnaire.lospor.org. The domain is attached in the Cloudflare
+  // dashboard, as lospor.org is for the landing Worker.
+  "name": "lospor-questionnaire",
+  "compatibility_date": "2026-07-28",
+  "assets": {
+    "directory": "./dist-questionnaire"
+  }
+}

@@ -9,7 +9,10 @@
     "check": "node scripts/check.mjs",
     "lint": "eslint .",
     "deploy": "wrangler deploy",
-    "preview": "wrangler dev"
+    "preview": "wrangler dev",
+    "build:questionnaire": "node scripts/build-questionnaire.mjs",
+    "deploy:questionnaire": "wrangler deploy --config wrangler.questionnaire.jsonc",
+    "preview:questionnaire": "wrangler dev --config wrangler.questionnaire.jsonc"
   },
   "engines": {
     "node": ">=20"
@@ -17,6 +20,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.14.0",
+    "qrcode-generator": "2.0.4",
     "wrangler": "4.158.0"
   }
 }
