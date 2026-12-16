@@ -1,0 +1,202 @@
+/* The patient questionnaire. One thing at a time, in the middle, big enough
+   for an older patient's thumb. The palette is the landing's. */
+
+:root {
+  color-scheme: light;
+  --bg: #fbfbfa;
+  --surface: #ffffff;
+  --line: #e3e6e3;
+  --text: #14181a;
+  --text-soft: #55636b;
+  --text-faint: #8a959c;
+  --accent: #a8700f;
+  --accent-soft: #f6ead3;
+  --on-accent: #ffffff;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0e1214;
+    --surface: #161b1e;
+    --line: #283035;
+    --text: #eef1f2;
+    --text-soft: #a7b3b9;
+    --text-faint: #6f7c83;
+    --accent: #f6ad2f;
+    --accent-soft: #3a2c12;
+    --on-accent: #14181a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 18px/1.45 var(--sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 20px env(safe-area-inset-bottom);
+}
+
+/* Opened without a hospital code: the mark, and nothing else. */
+#app.logo-only {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-only .mark { width: min(70vw, 70vh, 420px); height: auto; color: var(--text); }
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.back {
+  width: 48px; height: 48px;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--text-soft);
+  font-size: 36px; line-height: 1;
+  cursor: pointer;
+}
+.counter { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 6px; color: var(--text-soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.counter-track { width: 100%; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.counter-fill { height: 100%; width: 0; border-radius: 3px; background: var(--accent); transition: width 0.2s; }
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 8px 0 16px;
+}
+.card {
+  width: 100%;
+  margin: auto 0; /* centred when it fits, from the top when it does not */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+h1 { font-size: 26px; line-height: 1.25; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+.hint { margin: -8px 0 0; color: var(--text-soft); font-size: 16px; }
+.hint.faint { color: var(--text-faint); font-size: 14px; margin: 0; }
+
+/* Language */
+.lang-titles { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; color: var(--text-soft); font-size: 15px; }
+.lang-titles span:first-child { width: 100%; font-size: 26px; font-weight: 650; color: var(--text); }
+.flags { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+.flag {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 16px 8px 14px;
+  border: 1.5px solid var(--line); border-radius: 16px;
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: 17px; cursor: pointer;
+}
+.flag.selected { border-color: var(--accent); }
+.flag-image { display: block; width: 72px; height: 48px; border-radius: 6px; overflow: hidden; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12); }
+.flag-image svg { display: block; width: 100%; height: 100%; }
+
+/* Pills */
+.pills { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 360px; }
+.pills.compact { max-width: none; flex-flow: row wrap; justify-content: center; gap: 10px; }
+.pill {
+  min-height: 60px; padding: 12px 20px;
+  border: 1.5px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: 20px; font-weight: 550;
+  cursor: pointer;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.pills.compact .pill { min-height: 48px; font-size: 17px; padding: 8px 18px; }
+.pill.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pill.quiet { color: var(--text-soft); font-weight: 500; }
+.pill.quiet.selected { color: var(--on-accent); }
+
+/* Drum */
+.drum-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.wheel {
+  position: relative;
+  width: 150px; height: 240px;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+  mask-image: linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent);
+  outline: none;
+}
+.wheel::-webkit-scrollbar { display: none; }
+.wheel-band {
+  position: sticky; top: 96px;
+  height: 48px; margin-bottom: -48px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.wheel-list { list-style: none; margin: 0; padding: 96px 0; }
+.wheel-list li {
+  height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  scroll-snap-align: center;
+  font-size: 22px; color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer; user-select: none;
+  position: relative;
+}
+.wheel-list li.on { color: var(--text); font-size: 30px; font-weight: 650; }
+.unit { font-size: 20px; color: var(--text-soft); min-width: 3ch; text-align: left; }
+
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--line); border-radius: 16px;
+  background: var(--surface); color: var(--text);
+  font: inherit; font-size: 18px;
+  resize: vertical;
+}
+textarea:focus { outline: none; border-color: var(--accent); }
+.hidden { display: none; }
+
+.foot {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 0 20px;
+}
+.primary {
+  width: 100%; max-width: 360px; min-height: 56px;
+  border: 0; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-size: 19px; font-weight: 650;
+  cursor: pointer;
+}
+.primary.big { min-height: 72px; font-size: 24px; }
+.skip {
+  min-height: 48px; padding: 0 20px;
+  border: 0; background: transparent;
+  color: var(--text-soft); font: inherit; font-size: 17px;
+  text-decoration: underline; text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* The answer code */
+.qr-card { gap: 16px; }
+.qr { width: min(84vw, 380px); height: auto; image-rendering: pixelated; border-radius: 12px; }
+
+/* Hover only where there is a mouse: a phone keeps "hover" on the last button touched. */
+@media (hover: hover) {
+  .back:hover { background: var(--line); }
+  .flag:hover, .pill:hover { border-color: var(--accent); }
+}
+
+button:focus-visible, .wheel:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
