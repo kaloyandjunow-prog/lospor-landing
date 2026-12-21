@@ -20,7 +20,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const source = join(root, "questionnaire");
 const output = join(root, "dist-questionnaire");
 
-const files = ["app.js", "config.js", "flags.js", "questions.js", "ui-text.js", "style.css"];
+const files = ["answers.js", "app.js", "config.js", "flags.js", "questions.js", "ui-text.js", "style.css"];
 
 const html = `<!doctype html>
 <html lang="bg">

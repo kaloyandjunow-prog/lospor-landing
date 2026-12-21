@@ -8,6 +8,7 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "lint": "eslint .",
+    "test": "node --test",
     "deploy": "wrangler deploy",
     "preview": "wrangler dev",
     "build:questionnaire": "node scripts/build-questionnaire.mjs",
