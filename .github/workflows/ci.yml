@@ -16,6 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       # `check` guards the rendered output -- locales, canonicals, mojibake,
       # no inline script. The build imports it, but running it on its own first
       # makes a copy failure read as a copy failure rather than a build error.
